@@ -15,9 +15,7 @@ nav{
     line-height: 50px;
     color: #fff;
 }
-span{
-	color: #01d7a7;
-}
+
 #landing{
 	height: 90%;
     background-image: url("dashboard.jpg");

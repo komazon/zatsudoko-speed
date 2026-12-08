@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 	<meta charset="UTF-8">
@@ -6,29 +7,41 @@
 	<link type="text/css" rel="stylesheet" href="style.css">
 
 	<link rel="manifest" href="manifest.json">
-	<link rel="stylesheet" href="https://unpkg.com/98.css" type="text/css"/>   
+	<link rel="stylesheet" href="https://unpkg.com/98.css" type="text/css"/>
+
 
 </head>
-<body style="background: rgb(255, 255, 255);">
-	<header>
-		<nav>
-			<a href="https://komazon.github.io/">
-			 <img src="https://komazon.github.io/img/logo.webp"  height="100" alt="Logo">
-		</a>
-		</nav>
-	</header>
+<body style="background: #008080;">
+	<div style="all: initial">
+        <iframe src="https://komazon.github.io/menu.html" height="66" style="width: 100%"></iframe>
+    </div>
+	
 	<div id="landing">
-		<p data-aos="flip-down"><strong></strong></p>
-	<div id="speed" data-aos="zoom-in" >0.00</div>
-	<div id="units" data-aos="zoom-in" >min/K</div>
-	</div>
 
+			<div id="speed">0.00</div>
+
+	</div>
+	<div class="window" style="margin: 12px; width: 250px" data-aos="fade-up">
+		<div class="title-bar">
+			<div class="title-bar-text">
+				ざつどこの過疎度
+			</div>
+			<!-- 汎用ホームリンク -->
+			<button class="window-button" aria-label="Close" onclick="window.location.href='https://komazon.github.io/index.html'">
+				<span aria-hidden="true" color="black">×</span>
+			</button>
+		</div>
+		<div class="window-body">
+			<p1>このサイトの作者が趣味で作った単位『min/K』で『ざつどこ』の過疎度を表します。</p1>
+			<br>
+			<p2>過疎度は高いほど(最大値:60)人が少なく、<br>低いほど人が多いことを意味します。</p2>
+		</div>
 
 	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
 		AOS.init();
 
-let isUpdating = false;
+let isUpdating = false; // 多重実行を防ぐフラグ
 
 async function updateSpeed() {
   if (isUpdating) return;
@@ -44,20 +57,22 @@ async function updateSpeed() {
     }
 
     const data = await response.json();
-    
-    // Number() で数値に変換し、.toFixed(2) で小数点以下第2位まで固定（例: 0 -> "0.00"）
-    speedElement.textContent = Number(data.count).toFixed(2);
+    speedElement.textContent = data.count;
 
   } catch (error) {
     console.error('取得失敗:', error);
   } finally {
     isUpdating = false;
+    // 今回の通信が完了してから 0.12秒（120ミリ秒）後に次の通信を実行
     setTimeout(updateSpeed, 120);
   }
 }
 
+// 初回実行
 updateSpeed();
 
+
+		updateSpeed();
      </script>
 </body>
 </html>
